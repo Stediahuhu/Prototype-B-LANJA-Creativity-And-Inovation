@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1a5c1a">
+  <title>B'LANJA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blanja.css">
+</head>
+<body>
+<div class="phone">
+
+  <!-- ═══════════════ STATUS BAR ═══════════════ -->
+  <div class="status-bar dark" id="status-bar">
+    <div class="sb-left">
+      <span class="sb-time" id="sb-clock">09:41</span>
+    </div>
+    <div class="sb-notch"></div>
+    <div class="sb-right">
+      <div class="sb-signal" id="sb-signal">
+        <span></span><span></span><span></span><span class="dim"></span>
+      </div>
+      <svg class="sb-wifi" viewBox="0 0 20 15" fill="none">
+        <circle cx="10" cy="13.5" r="1.6" fill="currentColor"/>
+        <path d="M6.5 9.8C7.6 8.6 8.8 8 10 8s2.4.6 3.5 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M3 6.2C5 4 7.4 2.8 10 2.8s5 1.2 7 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div class="sb-battery">
+        <div class="sb-bat-body">
+          <div class="sb-bat-fill" id="sb-bat-fill" style="width:72%"></div>
+        </div>
+        <div class="sb-bat-tip"></div>
+      </div>
+      <span class="sb-bat-pct" id="sb-bat-pct">72%</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ONBOARDING ═══════════════ -->
+  <div id="s-ob1" class="screen active">
+    <div class="onboard-wrap ob1">
+      <div class="onboard-hero">
+        <img src="page1.jpg" alt="Order For Time" class="ob-hero-img">
+      </div>
+      <div class="onboard-card">
+        <div class="ob-title">Order For Time</div>
+        <div class="ob-desc">Belanja kapanpun dan dimanapun dengan mudah, cepat, dan terpercaya.</div>
+        <div class="ob-dots"><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+        <button class="ob-btn" onclick="goTo('s-ob2')">Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-ob2" class="screen">
+    <div class="onboard-wrap ob2">
+      <div class="onboard-hero">
+        <img src="page2.jpg" alt="Easy Payment" class="ob-hero-img">
+      </div>
+      <div class="onboard-card">
+        <div class="ob-title">Easy Payment</div>
+        <div class="ob-desc">Transaksi aman dan terjamin, terdaftar dan diawasi resmi.</div>
+        <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div></div>
+        <button class="ob-btn" onclick="goTo('s-ob3')">Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-ob3" class="screen">
+    <div class="onboard-wrap ob3">
+      <div class="onboard-hero">
+        <img src="page3.jpg" alt="Fast Delivery" class="ob-hero-img">
+      </div>
+      <div class="onboard-card">
+        <div class="ob-title">Fast Delivery</div>
+        <div class="ob-desc">Pesanan diterima dalam kondisi terbaik dan waktu tercepat.</div>
+        <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div></div>
+        <button class="ob-btn" onclick="goTo('s-welcome')">Mulai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ WELCOME ═══════════════ -->
+  <div id="s-welcome" class="screen">
+    <div class="welcome-inner">
+      <div class="welcome-logo-wrap"><div class="welcome-logo">B'LANJA<span class="leaf-top">🌿</span></div></div>
+      <div class="welcome-btns">
+        <button class="w-btn-login" onclick="goTo('s-login')">Masuk</button>
+        <button class="w-btn-signup" onclick="goTo('s-signup')">Daftar Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ LOGIN ═══════════════ -->
+  <div id="s-login" class="screen">
+    <button class="auth-back" onclick="goTo('s-welcome')">←</button>
+    <div class="auth-scroll"><div class="auth-inner">
+      <div class="auth-title">Masuk</div>
+      <div class="auth-card">
+        <div class="auth-card-title">Selamat Datang 👋</div>
+        <div class="auth-card-sub">Masukkan akun B'Lanja yang sudah terdaftar</div>
+        <div class="form-group"><label class="form-label">Email atau Nomor HP</label><input class="form-input" id="login-email" type="text" placeholder="example@email.com"><div class="form-error" id="login-email-err"></div></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="login-pass" type="password" placeholder="••••••••"><div class="form-error" id="login-pass-err"></div></div>
+        <div class="forgot">Lupa Password?</div>
+        <button class="auth-main-btn" onclick="doLogin()">Masuk</button>
+        <div class="or-row">atau masuk dengan</div>
+        <div class="social-row"><button class="social-btn">G</button><button class="social-btn">f</button></div>
+        <div class="auth-switch">Belum punya akun? <span onclick="goTo('s-signup')">Daftar Sekarang</span></div>
+      </div>
+    </div></div>
+    <div class="mini-nav">
+      <button class="mini-nav-item" onclick="goTo('s-home')"><span class="ni">🏠</span><span class="nl">Beranda</span></button>
+      <button class="mini-nav-center" onclick="goTo('s-keranjang')">🛒</button>
+      <button class="mini-nav-item"><span class="ni">👤</span><span class="nl" style="color:#2a7a2a;">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SIGNUP ═══════════════ -->
+  <div id="s-signup" class="screen">
+    <button class="auth-back" onclick="goTo('s-welcome')">←</button>
+    <div class="auth-scroll"><div class="auth-inner">
+      <div class="auth-title">Daftar Akun</div>
+      <div class="auth-card">
+        <div class="auth-card-title">Buat Akun Baru ✨</div>
+        <div class="auth-card-sub">Bergabung dan mulai belanja di B'Lanja</div>
+        <div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" id="su-nama" type="text" placeholder="Nama kamu"><div class="form-error" id="su-nama-err"></div></div>
+        <div class="form-group"><label class="form-label">Email atau Nomor HP</label><input class="form-input" id="su-email" type="text" placeholder="example@email.com"><div class="form-error" id="su-email-err"></div></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="su-pass" type="password" placeholder="Min. 6 karakter"><div class="form-error" id="su-pass-err"></div></div>
+        <div class="form-group"><label class="form-label">Jenis Akun</label><div class="type-row"><button class="type-btn active" onclick="pickType(this)">👤 Pembeli</button><button class="type-btn" onclick="pickType(this)">🏪 Penjual</button></div></div>
+        <button class="auth-main-btn" onclick="doSignup()">Daftar Sekarang</button>
+        <div class="or-row">atau daftar dengan</div>
+        <div class="social-row"><button class="social-btn">G</button><button class="social-btn">f</button></div>
+        <div class="auth-switch">Sudah punya akun? <span onclick="goTo('s-login')">Masuk</span></div>
+      </div>
+    </div></div>
+    <div class="mini-nav">
+      <button class="mini-nav-item" onclick="goTo('s-home')"><span class="ni">🏠</span><span class="nl">Beranda</span></button>
+      <button class="mini-nav-center" onclick="goTo('s-keranjang')">🛒</button>
+      <button class="mini-nav-item"><span class="ni">👤</span><span class="nl" style="color:#2a7a2a;">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HOME ═══════════════ -->
+  <div id="s-home" class="screen">
+    <div class="home-header">
+      <div class="home-top-row">
+        <div><div class="home-greeting">Welcome to</div><div class="home-brand">B'LANJA 🌿</div></div>
+        <div class="home-top-icons"><button class="home-icon-btn">🔔</button><button class="home-icon-btn" onclick="goTo('s-akun')">👤</button></div>
+      </div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:82px;">
+      <div class="banner-wrap">
+        <div class="banner">
+          <div class="banner-left">
+            <div class="banner-tag">#SEMUA<br>ORANG BISA<br>B'LANJA</div>
+            <div class="banner-cta" onclick="goTo('s-buah')">BELANJA SEKARANG →</div>
+          </div>
+          <div class="banner-right">🥦</div>
+        </div>
+      </div>
+      <div class="home-section">
+        <div class="section-header"><div class="section-title">Kategori</div><div class="section-link" onclick="goTo('s-kategori')">Lihat Semua ›</div></div>
+        <div class="kat-bg" id="home-kat-grid">
+          <div class="kat-cell" onclick="goTo('s-buah')"><div class="kat-em-wrap"><span class="kat-em">🍎</span></div><span class="kat-name">Buah</span></div>
+          <div class="kat-cell" onclick="goTo('s-sayur')"><div class="kat-em-wrap"><span class="kat-em">🥦</span></div><span class="kat-name">Sayur</span></div>
+          <div class="kat-cell" onclick="goTo('s-daging')"><div class="kat-em-wrap"><span class="kat-em">🥩</span></div><span class="kat-name">Daging</span></div>
+          <div class="kat-cell" onclick="goTo('s-bumbu')"><div class="kat-em-wrap"><span class="kat-em">🌶️</span></div><span class="kat-name">Bumbu</span></div>
+          <div class="kat-cell" onclick="goTo('s-sembako')"><div class="kat-em-wrap"><span class="kat-em">🛒</span></div><span class="kat-name">Sembako</span></div>
+          <div class="kat-cell" onclick="goTo('s-ikan')"><div class="kat-em-wrap"><span class="kat-em">🐟</span></div><span class="kat-name">Ikan</span></div>
+          <div class="kat-cell kat-hidden" data-extra="1" onclick="goTo('s-minuman')"><div class="kat-em-wrap"><span class="kat-em">🥛</span></div><span class="kat-name">Minuman</span></div>
+          <div class="kat-cell kat-hidden" data-extra="1" onclick="goTo('s-jajanan')"><div class="kat-em-wrap"><span class="kat-em">🍡</span></div><span class="kat-name">Jajanan</span></div>
+          <div class="kat-cell kat-hidden" data-extra="1" onclick="goTo('s-kebersihan')"><div class="kat-em-wrap"><span class="kat-em">🧹</span></div><span class="kat-name">Kebersihan</span></div>
+          <div class="kat-cell kat-hidden" data-extra="1" onclick="goTo('s-kesehatan')"><div class="kat-em-wrap"><span class="kat-em">💊</span></div><span class="kat-name">Kesehatan</span></div>
+          <div class="kat-cell kat-cell-semua" id="kat-semua-btn" onclick="toggleKatSemua()"><div class="kat-em-wrap"><span class="kat-em" id="kat-semua-icon">⊕</span></div><span class="kat-name">Semua</span></div>
+        </div>
+      </div>
+      <div class="search-wrap"><div class="search-inner"><input class="search-box" type="text" placeholder="Cari produk segar..."></div></div>
+      <div class="home-section" style="padding-bottom:10px;">
+        <div class="section-title" style="margin-bottom:10px;">Lokasi Terdekat</div>
+        <div class="lokasi-card">
+          <div class="lokasi-map">🗺️</div>
+          <div class="lokasi-info"><div><div class="lokasi-label">Pasar terdekat:</div><div class="lokasi-name">Pasar Delapan Alam Sutera</div></div><button class="btn-lokasi">Detail</button></div>
+        </div>
+      </div>
+      <div class="home-section" style="padding-bottom:10px;">
+        <div class="section-header"><div class="section-title">Mitra Pedagang 🏪</div><div class="section-link" onclick="goTo('s-mitra')">Semua Mitra ›</div></div>
+        <div class="mitra-home-scroll">
+          <div class="mitra-home-card" onclick="goTo('s-mitra')"><div class="mhc-em">🥬</div><div class="mhc-nama">Bu Siti Sayur Segar</div><div class="mhc-kat">Sayur & Buah</div><div class="mhc-star">⭐ 4.9</div></div>
+          <div class="mitra-home-card" onclick="goTo('s-mitra')"><div class="mhc-em">🍎</div><div class="mhc-nama">Pak Budi Buah Pilihan</div><div class="mhc-kat">Buah</div><div class="mhc-star">⭐ 4.8</div></div>
+          <div class="mitra-home-card" onclick="goTo('s-mitra')"><div class="mhc-em">🥩</div><div class="mhc-nama">H. Rahmat Daging Segar</div><div class="mhc-kat">Daging</div><div class="mhc-star">⭐ 4.9</div></div>
+          <div class="mitra-home-card" onclick="goTo('s-mitra')"><div class="mhc-em">🌶️</div><div class="mhc-nama">Mak Inah Bumbu</div><div class="mhc-kat">Bumbu</div><div class="mhc-star">⭐ 4.7</div></div>
+        </div>
+      </div>
+      <div class="home-section" style="padding-bottom:10px;">
+        <div class="lokasi-card" style="cursor:pointer;" onclick="goTo('s-mitra')">
+          <div class="lokasi-map">🏪</div>
+          <div class="lokasi-info"><div><div class="lokasi-label">Cari mitra pedagang:</div><div class="lokasi-name">10 Mitra Aktif di Pasar Alam Sutera</div></div><button class="btn-lokasi" onclick="goTo('s-mitra')">Cari</button></div>
+        </div>
+      </div>
+      <div class="promo-scroll">
+        <div class="promo-card p1"><div class="promo-text">CASHBACK<br>Rp 25.000*</div></div>
+        <div class="promo-card p2"><div class="promo-text">🛒 Belanja<br>Hemat</div></div>
+        <div class="promo-card p3"><div class="promo-text">🍗 Promo<br>Daging</div></div>
+        <div class="promo-card p4"><div class="promo-text">❄️ Promo<br>Minuman</div></div>
+      </div>
+      <div style="height:16px;"></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item active" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ KATEGORI SCREEN ═══════════════ -->
+  <div id="s-kategori" class="screen">
+    <div class="fullkat-header">
+      <div class="fullkat-header-top">
+        <div class="fullkat-brand">B'LANJA <span class="fullkat-leaf">🌿</span></div>
+        <button class="fullkat-akun-btn" onclick="goTo('s-akun')">👤</button>
+      </div>
+      <div class="fullkat-section-label">Layanan Teratas :</div>
+    </div>
+    <div class="scroll-area" style="padding:12px 14px 90px;">
+      <div class="fullkat2-grid">
+        <div class="fullkat2-card" onclick="goTo('s-buah')">
+          <div class="fullkat2-img">🍎</div>
+          <div class="fullkat2-name">Buah</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-sayur')">
+          <div class="fullkat2-img">🥦</div>
+          <div class="fullkat2-name">Sayur</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-daging')">
+          <div class="fullkat2-img">🥩</div>
+          <div class="fullkat2-name">Daging</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-ikan')">
+          <div class="fullkat2-img">🐟</div>
+          <div class="fullkat2-name">Ikan</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-bumbu')">
+          <div class="fullkat2-img">🌶️</div>
+          <div class="fullkat2-name">Bumbu</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-minuman')">
+          <div class="fullkat2-img">🥛</div>
+          <div class="fullkat2-name">Minuman</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-sembako')">
+          <div class="fullkat2-img">🛒</div>
+          <div class="fullkat2-name">Sembako</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-kesehatan')">
+          <div class="fullkat2-img">💊</div>
+          <div class="fullkat2-name">Kesehatan</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-kebersihan')">
+          <div class="fullkat2-img">🧹</div>
+          <div class="fullkat2-name">Kebersihan</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-jajanan')">
+          <div class="fullkat2-img">🍡</div>
+          <div class="fullkat2-name">Jajanan Pasar</div>
+        </div>
+        <div class="fullkat2-card" onclick="goTo('s-mitra')">
+          <div class="fullkat2-img">🏪</div>
+          <div class="fullkat2-name">Mitra Pedagang</div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-kat">0</span></button>
+      <button class="bn-item active"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════ KATALOG: BUAH ═══════════════ -->
+  <div id="s-buah" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Buah</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-buah">
+        <div class="kat-hero-left"><p>Semua Buah Segar<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">🍇</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Buah di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-buah-25000-24804"><span class="prod-img-em">🍎</span></div><div class="prod-info"><div class="prod-name">Apel Fuji (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 25.000/kg</div><button class="prod-add" onclick="addToCart(this,'Apel Fuji (1kg)',25000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-buah-25000-27502"><span class="prod-img-em">🍊</span></div><div class="prod-info"><div class="prod-name">Jeruk Mandarin (1kg)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 25.000/kg</div><button class="prod-add" onclick="addToCart(this,'Jeruk Mandarin (1kg)',25000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-buah-20000-19882"><span class="prod-img-em">🥭</span></div><div class="prod-info"><div class="prod-name">Mangga Harum Manis</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000/kg</div><button class="prod-add" onclick="addToCart(this,'Mangga Harum Manis',20000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-buah-15000-51357"><span class="prod-img-em">🍌</span></div><div class="prod-info"><div class="prod-name">Pisang Cavendish</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 15.000/sisir</div><button class="prod-add" onclick="addToCart(this,'Pisang Cavendish',15000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-buah-25000-60780"><span class="prod-img-em">🍇</span></div><div class="prod-info"><div class="prod-name">Anggur Merah (500g)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 25.000/500g</div><button class="prod-add" onclick="addToCart(this,'Anggur Merah (500g)',25000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-buah-20000-1436"><span class="prod-img-em">🥑</span></div><div class="prod-info"><div class="prod-name">Alpukat Mentega</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000/kg</div><button class="prod-add" onclick="addToCart(this,'Alpukat Mentega',20000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🍓</span></div><div class="prod-info"><div class="prod-name">Stroberi (250g)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 22.000/250g</div><button class="prod-add" onclick="addToCart(this,'Stroberi (250g)',22000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🍉</span></div><div class="prod-info"><div class="prod-name">Semangka (buah)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 30.000/buah</div><button class="prod-add" onclick="addToCart(this,'Semangka (buah)',30000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🍍</span></div><div class="prod-info"><div class="prod-name">Nanas (buah)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 12.000/buah</div><button class="prod-add" onclick="addToCart(this,'Nanas (buah)',12000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('buah',this)"><span>Lihat Semua Buah</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-buah">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+  <!-- ═══════════════ KATALOG: SAYUR ═══════════════ -->
+  <div id="s-sayur" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Sayur</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-sayur">
+        <div class="kat-hero-left"><p>Sayuran Segar Pilihan<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">🥬</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Sayur di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sayur-1500-60277"><span class="prod-img-em">🥒</span></div><div class="prod-info"><div class="prod-name">Timun (batang)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 1.500/btg</div><button class="prod-add" onclick="addToCart(this,'Timun (batang)',1500)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sayur-30000-39579"><span class="prod-img-em">🥬</span></div><div class="prod-info"><div class="prod-name">Kubis Ungu (kg)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 30.000/kg</div><button class="prod-add" onclick="addToCart(this,'Kubis Ungu (kg)',30000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sayur-5000-15208"><span class="prod-img-em">🌿</span></div><div class="prod-info"><div class="prod-name">Bayam (ikat)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 5.000/ikat</div><button class="prod-add" onclick="addToCart(this,'Bayam (ikat)',5000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sayur-6000-4593"><span class="prod-img-em">🥬</span></div><div class="prod-info"><div class="prod-name">Pakcoy (ikat)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 6.000/ikat</div><button class="prod-add" onclick="addToCart(this,'Pakcoy (ikat)',6000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sayur-20000-62629"><span class="prod-img-em">🥕</span></div><div class="prod-info"><div class="prod-name">Wortel (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000/kg</div><button class="prod-add" onclick="addToCart(this,'Wortel (1kg)',20000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sayur-24000-14651"><span class="prod-img-em">🥦</span></div><div class="prod-info"><div class="prod-name">Brokoli (kg)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 24.000/kg</div><button class="prod-add" onclick="addToCart(this,'Brokoli (kg)',24000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🌽</span></div><div class="prod-info"><div class="prod-name">Jagung (buah)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 3.000/buah</div><button class="prod-add" onclick="addToCart(this,'Jagung (buah)',3000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🥔</span></div><div class="prod-info"><div class="prod-name">Kentang (kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 18.000/kg</div><button class="prod-add" onclick="addToCart(this,'Kentang (kg)',18000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🧅</span></div><div class="prod-info"><div class="prod-name">Kol (kg)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 10.000/kg</div><button class="prod-add" onclick="addToCart(this,'Kol (kg)',10000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('sayur',this)"><span>Lihat Semua Sayur</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-sayur">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+  <!-- ═══════════════ KATALOG: DAGING ═══════════════ -->
+  <div id="s-daging" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Daging</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-daging">
+        <div class="kat-hero-left"><p>Daging & Unggas Segar<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">🥩</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Daging di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-daging-50000-9941"><span class="prod-img-em">🍗</span></div><div class="prod-info"><div class="prod-name">Paha Ayam (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 50.000/kg</div><button class="prod-add" onclick="addToCart(this,'Paha Ayam (1kg)',50000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-daging-15000-13956"><span class="prod-img-em">🥩</span></div><div class="prod-info"><div class="prod-name">Has Luar Sapi (100g)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 15.000/100g</div><button class="prod-add" onclick="addToCart(this,'Has Luar Sapi (100g)',15000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-daging-18000-61851"><span class="prod-img-em">🥩</span></div><div class="prod-info"><div class="prod-name">Ribeye Sapi (100g)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 18.000/100g</div><button class="prod-add" onclick="addToCart(this,'Ribeye Sapi (100g)',18000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-daging-16000-25454"><span class="prod-img-em">🥩</span></div><div class="prod-info"><div class="prod-name">Has Dalam (100g)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 16.000/100g</div><button class="prod-add" onclick="addToCart(this,'Has Dalam (100g)',16000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-daging-76000-32330"><span class="prod-img-em">🍖</span></div><div class="prod-info"><div class="prod-name">Iga Sapi (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 76.000/kg</div><button class="prod-add" onclick="addToCart(this,'Iga Sapi (1kg)',76000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-daging-54000-25690"><span class="prod-img-em">🍗</span></div><div class="prod-info"><div class="prod-name">Dada Ayam (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 54.000/kg</div><button class="prod-add" onclick="addToCart(this,'Dada Ayam (1kg)',54000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🥩</span></div><div class="prod-info"><div class="prod-name">Daging Cincang (kg)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 60.000/kg</div><button class="prod-add" onclick="addToCart(this,'Daging Cincang (kg)',60000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🦆</span></div><div class="prod-info"><div class="prod-name">Bebek (ekor)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 65.000/ekor</div><button class="prod-add" onclick="addToCart(this,'Bebek (ekor)',65000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🍗</span></div><div class="prod-info"><div class="prod-name">Ayam Kampung</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 75.000/ekor</div><button class="prod-add" onclick="addToCart(this,'Ayam Kampung',75000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('daging',this)"><span>Lihat Semua Daging</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-daging">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+  <!-- ═══════════════ KATALOG: BUMBU ═══════════════ -->
+  <div id="s-bumbu" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Bumbu</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-bumbu">
+        <div class="kat-hero-left"><p>Bumbu Dapur Lengkap<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">🌶️</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Bumbu di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-bumbu-20000-5194"><span class="prod-img-em">🧅</span></div><div class="prod-info"><div class="prod-name">Bawang Merah (½kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000/½kg</div><button class="prod-add" onclick="addToCart(this,'Bawang Merah (½kg)',20000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-bumbu-24000-37287"><span class="prod-img-em">🧄</span></div><div class="prod-info"><div class="prod-name">Bawang Putih (½kg)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 24.000/½kg</div><button class="prod-add" onclick="addToCart(this,'Bawang Putih (½kg)',24000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-bumbu-12000-8470"><span class="prod-img-em">🟡</span></div><div class="prod-info"><div class="prod-name">Kunyit (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 12.000/kg</div><button class="prod-add" onclick="addToCart(this,'Kunyit (1kg)',12000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-bumbu-16000-42483"><span class="prod-img-em">🌱</span></div><div class="prod-info"><div class="prod-name">Jahe (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 16.000/kg</div><button class="prod-add" onclick="addToCart(this,'Jahe (1kg)',16000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-bumbu-14000-17395"><span class="prod-img-em">🌾</span></div><div class="prod-info"><div class="prod-name">Lengkuas (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 14.000/kg</div><button class="prod-add" onclick="addToCart(this,'Lengkuas (1kg)',14000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-bumbu-25000-20646"><span class="prod-img-em">🌶️</span></div><div class="prod-info"><div class="prod-name">Cabai (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 25.000/kg</div><button class="prod-add" onclick="addToCart(this,'Cabai (1kg)',25000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🫙</span></div><div class="prod-info"><div class="prod-name">Kemiri (100g)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 8.000/100g</div><button class="prod-add" onclick="addToCart(this,'Kemiri (100g)',8000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🌿</span></div><div class="prod-info"><div class="prod-name">Daun Salam (ikat)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 2.000/ikat</div><button class="prod-add" onclick="addToCart(this,'Daun Salam (ikat)',2000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🟤</span></div><div class="prod-info"><div class="prod-name">Terasi (blok)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 5.000/blok</div><button class="prod-add" onclick="addToCart(this,'Terasi (blok)',5000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('bumbu',this)"><span>Lihat Semua Bumbu</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-bumbu">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+  <!-- ═══════════════ KATALOG: SEMBAKO ═══════════════ -->
+  <div id="s-sembako" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Sembako</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-sembako">
+        <div class="kat-hero-left"><p>Sembako Lengkap Murah<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">🛒</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Sembako di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sembako-20000-4883"><span class="prod-img-em">🌾</span></div><div class="prod-info"><div class="prod-name">Beras (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000/kg</div><button class="prod-add" onclick="addToCart(this,'Beras (1kg)',20000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sembako-29000-61596"><span class="prod-img-em">🫙</span></div><div class="prod-info"><div class="prod-name">Minyak Sayur (1lt)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 29.000/lt</div><button class="prod-add" onclick="addToCart(this,'Minyak Sayur (1lt)',29000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sembako-17000-41867"><span class="prod-img-em">🍚</span></div><div class="prod-info"><div class="prod-name">Gula Pasir (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 17.000/kg</div><button class="prod-add" onclick="addToCart(this,'Gula Pasir (1kg)',17000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sembako-16000-7160"><span class="prod-img-em">🧂</span></div><div class="prod-info"><div class="prod-name">Garam (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 16.000/kg</div><button class="prod-add" onclick="addToCart(this,'Garam (1kg)',16000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sembako-24000-55601"><span class="prod-img-em">🥚</span></div><div class="prod-info"><div class="prod-name">Telur Ayam (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 24.000/kg</div><button class="prod-add" onclick="addToCart(this,'Telur Ayam (1kg)',24000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-sembako-20000-53563"><span class="prod-img-em">🍜</span></div><div class="prod-info"><div class="prod-name">Indomie (pack)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000/pack</div><button class="prod-add" onclick="addToCart(this,'Indomie (pack)',20000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🧈</span></div><div class="prod-info"><div class="prod-name">Mentega (200g)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 18.000/200g</div><button class="prod-add" onclick="addToCart(this,'Mentega (200g)',18000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🍞</span></div><div class="prod-info"><div class="prod-name">Tepung Terigu (kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 12.000/kg</div><button class="prod-add" onclick="addToCart(this,'Tepung Terigu (kg)',12000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🍱</span></div><div class="prod-info"><div class="prod-name">Kecap Manis (btl)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 10.000/btl</div><button class="prod-add" onclick="addToCart(this,'Kecap Manis (btl)',10000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('sembako',this)"><span>Lihat Semua Sembako</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-sembako">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+  <!-- ═══════════════ KATALOG: IKAN ═══════════════ -->
+  <div id="s-ikan" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Ikan</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-ikan">
+        <div class="kat-hero-left"><p>Ikan & Seafood Segar<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">🐟</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Ikan di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-ikan-30000-59276"><span class="prod-img-em">🐟</span></div><div class="prod-info"><div class="prod-name">Nila (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 30.000/kg</div><button class="prod-add" onclick="addToCart(this,'Nila (1kg)',30000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-ikan-22000-54541"><span class="prod-img-em">🐠</span></div><div class="prod-info"><div class="prod-name">Lele (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 22.000/kg</div><button class="prod-add" onclick="addToCart(this,'Lele (1kg)',22000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-ikan-30000-20439"><span class="prod-img-em">🐡</span></div><div class="prod-info"><div class="prod-name">Mas (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 30.000/kg</div><button class="prod-add" onclick="addToCart(this,'Mas (1kg)',30000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-ikan-26000-654"><span class="prod-img-em">🐟</span></div><div class="prod-info"><div class="prod-name">Patin (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 26.000/kg</div><button class="prod-add" onclick="addToCart(this,'Patin (1kg)',26000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-ikan-34000-56570"><span class="prod-img-em">🐟</span></div><div class="prod-info"><div class="prod-name">Gurame (1kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 34.000/kg</div><button class="prod-add" onclick="addToCart(this,'Gurame (1kg)',34000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-ikan-45000-28198"><span class="prod-img-em">🦐</span></div><div class="prod-info"><div class="prod-name">Udang (500g)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 45.000/500g</div><button class="prod-add" onclick="addToCart(this,'Udang (500g)',45000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🐍</span></div><div class="prod-info"><div class="prod-name">Belut (1kg)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 40.000/kg</div><button class="prod-add" onclick="addToCart(this,'Belut (1kg)',40000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🦑</span></div><div class="prod-info"><div class="prod-name">Cumi (500g)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 38.000/500g</div><button class="prod-add" onclick="addToCart(this,'Cumi (500g)',38000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🦀</span></div><div class="prod-info"><div class="prod-name">Kepiting (kg)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 65.000/kg</div><button class="prod-add" onclick="addToCart(this,'Kepiting (kg)',65000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('ikan',this)"><span>Lihat Semua Ikan</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-ikan">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+  <!-- ═══════════════ KATALOG: MINUMAN ═══════════════ -->
+  <div id="s-minuman" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Minuman</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-minuman">
+        <div class="kat-hero-left"><p>Minuman Segar & Sehat<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">🥛</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Minuman di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-minuman-20000-39587"><span class="prod-img-em">🥛</span></div><div class="prod-info"><div class="prod-name">Susu Kacang (1lt)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000/lt</div><button class="prod-add" onclick="addToCart(this,'Susu Kacang (1lt)',20000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-minuman-20000-54021"><span class="prod-img-em">🧋</span></div><div class="prod-info"><div class="prod-name">Es Cendol (1lt)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000/lt</div><button class="prod-add" onclick="addToCart(this,'Es Cendol (1lt)',20000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-minuman-18000-19205"><span class="prod-img-em">🥥</span></div><div class="prod-info"><div class="prod-name">Air Kelapa Muda</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 18.000/buah</div><button class="prod-add" onclick="addToCart(this,'Air Kelapa Muda',18000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-minuman-7000-34000"><span class="prod-img-em">🥛</span></div><div class="prod-info"><div class="prod-name">Susu UHT (kotak)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 7.000/kotak</div><button class="prod-add" onclick="addToCart(this,'Susu UHT (kotak)',7000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-minuman-8000-50131"><span class="prod-img-em">🍵</span></div><div class="prod-info"><div class="prod-name">Teh Kemasan</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 8.000/kotak</div><button class="prod-add" onclick="addToCart(this,'Teh Kemasan',8000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-minuman-3000-53285"><span class="prod-img-em">☕</span></div><div class="prod-info"><div class="prod-name">Kopi Instan</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 3.000/sachet</div><button class="prod-add" onclick="addToCart(this,'Kopi Instan',3000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🧃</span></div><div class="prod-info"><div class="prod-name">Jus Jeruk (1lt)</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 15.000/lt</div><button class="prod-add" onclick="addToCart(this,'Jus Jeruk (1lt)',15000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">💧</span></div><div class="prod-info"><div class="prod-name">Air Mineral (galon)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 22.000/galon</div><button class="prod-add" onclick="addToCart(this,'Air Mineral (galon)',22000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🍼</span></div><div class="prod-info"><div class="prod-name">Susu UHT (1lt)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 24.000/lt</div><button class="prod-add" onclick="addToCart(this,'Susu UHT (1lt)',24000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('minuman',this)"><span>Lihat Semua Minuman</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-minuman">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+  <!-- ═══════════════ KATALOG: JAJANAN ═══════════════ -->
+  <div id="s-jajanan" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Jajanan</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-jajanan">
+        <div class="kat-hero-left"><p>Jajanan Pasar Enak<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">🍡</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Jajanan di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-jajanan-7000-64536"><span class="prod-img-em">🥟</span></div><div class="prod-info"><div class="prod-name">Pastel Isi</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 7.000</div><button class="prod-add" onclick="addToCart(this,'Pastel Isi',7000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-jajanan-6000-8267"><span class="prod-img-em">🌯</span></div><div class="prod-info"><div class="prod-name">Risol Mayo</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 6.000</div><button class="prod-add" onclick="addToCart(this,'Risol Mayo',6000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-jajanan-9000-12150"><span class="prod-img-em">🍮</span></div><div class="prod-info"><div class="prod-name">Kue Putu Ayu</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 9.000</div><button class="prod-add" onclick="addToCart(this,'Kue Putu Ayu',9000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-jajanan-10000-9330"><span class="prod-img-em">🍙</span></div><div class="prod-info"><div class="prod-name">Lemper Ayam</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 10.000</div><button class="prod-add" onclick="addToCart(this,'Lemper Ayam',10000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-jajanan-14000-50359"><span class="prod-img-em">🥞</span></div><div class="prod-info"><div class="prod-name">Kue Cucur</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 14.000</div><button class="prod-add" onclick="addToCart(this,'Kue Cucur',14000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-jajanan-7000-12300"><span class="prod-img-em">🍡</span></div><div class="prod-info"><div class="prod-name">Onde Onde</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 7.000</div><button class="prod-add" onclick="addToCart(this,'Onde Onde',7000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🍢</span></div><div class="prod-info"><div class="prod-name">Klepon</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 8.000</div><button class="prod-add" onclick="addToCart(this,'Klepon',8000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🥐</span></div><div class="prod-info"><div class="prod-name">Kue Lumpur</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 5.000</div><button class="prod-add" onclick="addToCart(this,'Kue Lumpur',5000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🍘</span></div><div class="prod-info"><div class="prod-name">Serabi</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 6.000</div><button class="prod-add" onclick="addToCart(this,'Serabi',6000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('jajanan',this)"><span>Lihat Semua Jajanan</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-jajanan">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+  <!-- ═══════════════ KATALOG: KEBERSIHAN ═══════════════ -->
+  <div id="s-kebersihan" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Kebersihan</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-kebersihan">
+        <div class="kat-hero-left"><p>Perlengkapan Bersih<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">🧹</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Kebersihan di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kebersihan-22000-10849"><span class="prod-img-em">🧹</span></div><div class="prod-info"><div class="prod-name">Sapu Ijuk</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 22.000</div><button class="prod-add" onclick="addToCart(this,'Sapu Ijuk',22000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kebersihan-15000-41014"><span class="prod-img-em">🧹</span></div><div class="prod-info"><div class="prod-name">Sapu Lidi</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 15.000</div><button class="prod-add" onclick="addToCart(this,'Sapu Lidi',15000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kebersihan-18000-19620"><span class="prod-img-em">🪣</span></div><div class="prod-info"><div class="prod-name">Pengki</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 18.000</div><button class="prod-add" onclick="addToCart(this,'Pengki',18000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kebersihan-20000-27935"><span class="prod-img-em">🪥</span></div><div class="prod-info"><div class="prod-name">Sikat Lantai</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000</div><button class="prod-add" onclick="addToCart(this,'Sikat Lantai',20000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kebersihan-14000-24838"><span class="prod-img-em">🪥</span></div><div class="prod-info"><div class="prod-name">Sikat WC</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 14.000</div><button class="prod-add" onclick="addToCart(this,'Sikat WC',14000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kebersihan-16000-11763"><span class="prod-img-em">🪶</span></div><div class="prod-info"><div class="prod-name">Kemoceng</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 16.000</div><button class="prod-add" onclick="addToCart(this,'Kemoceng',16000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🧽</span></div><div class="prod-info"><div class="prod-name">Spons Cuci Piring</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 5.000</div><button class="prod-add" onclick="addToCart(this,'Spons Cuci Piring',5000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🧴</span></div><div class="prod-info"><div class="prod-name">Sabun Lantai (1lt)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 18.000/lt</div><button class="prod-add" onclick="addToCart(this,'Sabun Lantai (1lt)',18000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🫧</span></div><div class="prod-info"><div class="prod-name">Sabun Cuci Piring</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 12.000</div><button class="prod-add" onclick="addToCart(this,'Sabun Cuci Piring',12000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('kebersihan',this)"><span>Lihat Semua Kebersihan</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-kebersihan">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+  <!-- ═══════════════ KATALOG: KESEHATAN ═══════════════ -->
+  <div id="s-kesehatan" class="screen">
+    <div class="kat-header">
+      <div class="kat-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div class="kat-header-brand"><div class="kat-brand-name">B'LANJA 🌿</div><div class="kat-brand-sub">Katalog · Kesehatan</div></div>
+        <div class="kat-header-icons"><button class="kat-icon-btn">🔔</button><button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button></div>
+      </div>
+      <div class="kat-hero" id="hero-kesehatan">
+        <div class="kat-hero-left"><p>Kesehatan & P3K<br>Ada disini ✓</p></div>
+        <div class="kat-hero-right">💊</div>
+      </div>
+      <div class="kat-search"><div class="kat-search-inner"><input class="kat-search-input" type="text" placeholder="Cari Kesehatan di B'LANJA..."></div></div>
+    </div>
+    <div class="scroll-area" style="padding:6px 0 82px;">
+      <div class="prod-grid">
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kesehatan-12000-26402"><span class="prod-img-em">🩹</span></div><div class="prod-info"><div class="prod-name">Plester Hansaplast</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 12.000/pack</div><button class="prod-add" onclick="addToCart(this,'Plester Hansaplast',12000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kesehatan-20000-21099"><span class="prod-img-em">🩺</span></div><div class="prod-info"><div class="prod-name">Kasa Medis</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 20.000/pack</div><button class="prod-add" onclick="addToCart(this,'Kasa Medis',20000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kesehatan-11000-34372"><span class="prod-img-em">💉</span></div><div class="prod-info"><div class="prod-name">Betadine (botol)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 11.000/btl</div><button class="prod-add" onclick="addToCart(this,'Betadine (botol)',11000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kesehatan-10000-39898"><span class="prod-img-em">🧤</span></div><div class="prod-info"><div class="prod-name">Sarung Tangan Medis</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 10.000/psng</div><button class="prod-add" onclick="addToCart(this,'Sarung Tangan Medis',10000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kesehatan-24000-48086"><span class="prod-img-em">😷</span></div><div class="prod-info"><div class="prod-name">Masker Medis (pack)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 24.000/pack</div><button class="prod-add" onclick="addToCart(this,'Masker Medis (pack)',24000)">+</button></div></div></div>
+        <div class="prod-card"><div class="prod-img-wrap" id="pi-kesehatan-30000-13696"><span class="prod-img-em">🧴</span></div><div class="prod-info"><div class="prod-name">Alkohol 70% (btl)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 30.000/btl</div><button class="prod-add" onclick="addToCart(this,'Alkohol 70% (btl)',30000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">💊</span></div><div class="prod-info"><div class="prod-name">Paracetamol (strip)</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 5.000/strip</div><button class="prod-add" onclick="addToCart(this,'Paracetamol (strip)',5000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🌡️</span></div><div class="prod-info"><div class="prod-name">Termometer Digital</div><div class="prod-stars">★★★★☆</div><div class="prod-bottom-row"><div class="prod-price">Rp 45.000</div><button class="prod-add" onclick="addToCart(this,'Termometer Digital',45000)">+</button></div></div></div>
+        <div class="prod-card prod-extra"><div class="prod-img-wrap"><span class="prod-img-em">🩻</span></div><div class="prod-info"><div class="prod-name">Perban Elastis</div><div class="prod-stars">★★★★★</div><div class="prod-bottom-row"><div class="prod-price">Rp 15.000</div><button class="prod-add" onclick="addToCart(this,'Perban Elastis',15000)">+</button></div></div></div>
+      </div>
+      <div class="lihat-semua-wrap"><button class="lihat-semua-btn" onclick="toggleSemua('kesehatan',this)"><span>Lihat Semua Kesehatan</span><span class="ls-arrow">▾</span></button></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-kesehatan">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ KERANJANG ═══════════════ -->
+  <div id="s-keranjang" class="screen">
+    <div class="keranjang-header">
+      <div class="keranjang-header-top">
+        <button class="back-btn" onclick="goTo('s-home')">←</button>
+        <div class="keranjang-title-area"><div class="keranjang-title">B'LANJA 🌿</div><div class="keranjang-subtitle">Keranjang Belanja</div></div>
+        <div style="width:36px;"></div>
+      </div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:82px;">
+      <div class="keranjang-section-title">🛒 Produk Dipilih</div>
+      <div id="keranjang-list"></div>
+    </div>
+    <button class="keranjang-bayar-fab" id="keranjang-fab" onclick="goTo('s-invoice')" style="display:none;">
+      <span class="fab-label">Total Pembayaran</span>
+      <span class="fab-price">Rp 0</span>
+      <span class="fab-badge">0</span>
+    </button>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center active" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-k">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ INVOICE ═══════════════ -->
+  <div id="s-invoice" class="screen">
+    <div class="inv-header">
+      <button class="back-btn" style="background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.3);color:#fff;margin-bottom:12px;" onclick="goTo('s-keranjang')">←</button>
+      <div class="inv-title">Ringkasan Pesanan 📋</div>
+      <div class="inv-sub">Periksa pesanan sebelum bayar</div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:82px;">
+      <div class="inv-card">
+        <div style="font-size:13px;font-weight:800;color:var(--td);margin-bottom:8px;">Detail Produk</div>
+        <div id="invoice-items"></div>
+        <div class="inv-row total"><span class="inv-row-label">Total Bayar</span><span class="inv-row-val" id="invoice-total">Rp 0</span></div>
+      </div>
+      <div class="inv-card">
+        <div style="font-size:13px;font-weight:800;color:var(--td);margin-bottom:8px;">📍 Alamat Pengiriman</div>
+        <div style="font-size:13px;font-weight:600;color:var(--ts);line-height:1.5;">Jl. Melati No. 10, Alam Sutera<br>Tangerang Selatan 15143</div>
+      </div>
+    </div>
+    <button class="inv-action-btn" onclick="goTo('s-payment')">Pilih Pembayaran →</button>
+  </div>
+
+  <!-- ═══════════════ PAYMENT ═══════════════ -->
+  <div id="s-payment" class="screen">
+    <div class="inv-header">
+      <button class="back-btn" style="background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.3);color:#fff;margin-bottom:12px;" onclick="goTo('s-invoice')">←</button>
+      <div class="inv-title">Pilih Pembayaran 💳</div>
+      <div class="inv-sub">Total: <span id="pay-total" style="font-weight:900;color:#fff;"></span></div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:82px;">
+      <div style="padding:14px 14px 8px;font-size:13px;font-weight:800;color:var(--td);">Metode Bayar</div>
+      <div class="pay-type-grid">
+        <div class="pay-type-card selected" onclick="selectPayType(this)"><div class="pay-em">💵</div><div class="pay-lbl">Tunai / COD</div></div>
+        <div class="pay-type-card" onclick="selectPayType(this)"><div class="pay-em">📱</div><div class="pay-lbl">QRIS / e-Wallet</div></div>
+        <div class="pay-type-card" onclick="selectPayType(this)"><div class="pay-em">🏦</div><div class="pay-lbl">Transfer Bank</div></div>
+        <div class="pay-type-card" onclick="selectPayType(this)"><div class="pay-em">💳</div><div class="pay-lbl">Kartu Debit/Kredit</div></div>
+      </div>
+      <div class="inv-card" style="margin-top:10px;">
+        <div class="inv-row"><span class="inv-row-label">Subtotal Produk</span><span class="inv-row-val" id="payment-sub">Rp 0</span></div>
+        <div class="inv-row"><span class="inv-row-label">Ongkos Kirim</span><span class="inv-row-val">Rp 5.000</span></div>
+        <div class="inv-row"><span class="inv-row-label">Biaya Layanan</span><span class="inv-row-val">Rp 1.000</span></div>
+        <div class="inv-row total"><span class="inv-row-label">Total Bayar</span><span class="inv-row-val" id="invoice-total-2">Rp 0</span></div>
+      </div>
+    </div>
+    <button class="inv-action-btn" onclick="doPayment()">Bayar Sekarang 🛒</button>
+  </div>
+
+  <!-- ═══════════════ BUKTI ═══════════════ -->
+  <div id="s-bukti" class="screen" style="background:#fff;">
+    <div style="background:linear-gradient(155deg,var(--gd),var(--gl));height:var(--sbh);flex-shrink:0;"></div>
+    <div class="bukti-wrap">
+      <div class="bukti-icon">✅</div>
+      <div class="bukti-title">Pesanan Berhasil!</div>
+      <div class="bukti-sub">Pesananmu sedang diproses oleh penjual. Estimasi pengiriman 30–60 menit.</div>
+      <div class="bukti-no">No. Pesanan: <span id="bukti-no">BLJ0000000</span></div>
+      <div style="font-size:14px;font-weight:800;color:var(--gd);">Total: <span id="bukti-total">Rp 0</span></div>
+      <button class="inv-action-btn" style="margin:4px 0;width:100%;" onclick="goTo('s-tracking')">🛵 Lacak Pesanan</button>
+      <button class="inv-action-btn outline" style="margin:4px 0;width:100%;" onclick="goTo('s-home')">Kembali Belanja</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PESANAN ═══════════════ -->
+  <div id="s-pesanan" class="screen">
+    <div class="pesanan-header">
+      <div class="pesanan-header-row">
+        <button class="back-btn" onclick="goTo('s-home')">←</button>
+        <div class="pesanan-title">Pesanan Saya 📋</div>
+      </div>
+    </div>
+    <div class="scroll-area" style="padding:12px 0 82px;">
+      <div class="order-card">
+        <div class="order-card-header"><span class="order-no">BLJ7283910 · Hari ini</span><span class="order-status-badge">🛵 Dalam Pengiriman</span></div>
+        <div class="order-item-row"><span class="order-item-em">🍎</span><div class="order-item-info"><div class="order-item-name">Apel Fuji (1kg)</div><div class="order-item-qty">1 pcs</div></div><div class="order-item-price">Rp 25.000</div></div>
+        <div class="order-item-row"><span class="order-item-em">🥦</span><div class="order-item-info"><div class="order-item-name">Brokoli (1kg)</div><div class="order-item-qty">2 pcs</div></div><div class="order-item-price">Rp 48.000</div></div>
+        <div class="order-action-row">
+          <button class="order-btn primary" onclick="goTo('s-tracking')">🛵 Lacak</button>
+          <button class="order-btn secondary" onclick="goTo('s-chat')">💬 Chat Kurir</button>
+        </div>
+      </div>
+      <div class="order-card">
+        <div class="order-card-header"><span class="order-no">BLJ6192847 · Kemarin</span><span class="order-status-badge" style="background:#4caf50;">✓ Selesai</span></div>
+        <div class="order-item-row"><span class="order-item-em">🥩</span><div class="order-item-info"><div class="order-item-name">Iga Sapi (1kg)</div><div class="order-item-qty">1 pcs</div></div><div class="order-item-price">Rp 76.000</div></div>
+        <div class="order-action-row">
+          <button class="order-btn primary">⭐ Beri Rating</button>
+          <button class="order-btn secondary">🔄 Beli Lagi</button>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item active"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-p">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CHAT ═══════════════ -->
+  <div id="s-chat" class="screen">
+    <div class="chat-header">
+      <div class="chat-header-top">
+        <button class="back-btn" style="background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.3);color:#fff;" onclick="goTo('s-pesanan')">←</button>
+        <div class="chat-av">👤</div>
+        <div style="flex:1;"><div class="chat-name">BUDI SANTOSO</div><div class="chat-status">🟢 Online</div></div>
+        <button class="chat-call-btn">📞</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-msg-list">
+      <div class="msg-row them"><div class="msg-av">👤</div><div class="msg-bubble them">Hai! Pesanan sudah saya terima ya. 👋</div></div>
+      <div class="msg-row me"><div class="msg-bubble me">Oke, alamat sesuai yang sudah tertera ya.</div></div>
+      <div class="msg-row them"><div class="msg-av">👤</div><div class="msg-bubble them">Baik, mohon ditunggu kak!</div></div>
+      <div class="msg-row me"><div class="msg-bubble me">Baik terima kasih, pesanan sudah sampai 🙏</div></div>
+      <div class="msg-row them"><div class="msg-av">👤</div><div class="msg-bubble them">Jangan lupa bintang 5 nya! ⭐</div></div>
+      <div class="msg-row me"><div class="msg-bubble me">Baik pak, Terima kasih!</div></div>
+    </div>
+    <div class="chat-input-bar">
+      <button class="chat-add-btn">+</button>
+      <input class="chat-text-input" id="chat-input" type="text" placeholder="Ketik pesan...">
+      <button class="chat-send-btn" onclick="sendChatMsg()">➤</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ TRACKING ═══════════════ -->
+  <div id="s-tracking" class="screen" style="position:relative;">
+    <div style="background:linear-gradient(155deg,var(--gd),var(--gl));padding:var(--sbh) 16px 12px;flex-shrink:0;display:flex;align-items:center;gap:12px;">
+      <button class="back-btn" style="background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.3);color:#fff;" onclick="goTo('s-pesanan')">←</button>
+      <div><div class="track-status-label" style="color:#fff;">🛵 Dalam Perjalanan</div><div class="track-status-eta" style="color:rgba(255,255,255,0.8);">Tiba sekitar 09:53 AM</div></div>
+    </div>
+    <div class="track-map">
+      <div class="track-map-grid"></div>
+      <div class="track-map-road-h" style="top:45%;"></div>
+      <div class="track-map-road-h" style="top:68%;"></div>
+      <div class="track-map-road-v" style="left:35%;"></div>
+      <div class="track-map-road-v" style="left:70%;"></div>
+      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 390 280" preserveAspectRatio="none">
+        <polyline points="60,220 60,125 195,125 195,75 310,75" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 4"/>
+      </svg>
+      <div style="position:absolute;left:28px;top:190px;font-size:28px;">🏪</div>
+      <div class="track-driver-pin" style="left:138px;top:103px;">🛵</div>
+      <div style="position:absolute;right:52px;top:48px;font-size:26px;">📍</div>
+      <div class="track-loc-label" style="right:8px;top:16px;">Lokasi Kamu<br>Jl. Melati No.10</div>
+      <div style="position:absolute;left:4px;bottom:26px;font-size:10px;font-weight:800;color:#1b5e20;background:rgba(255,255,255,0.85);padding:3px 7px;border-radius:8px;line-height:1.3;">Toko Bu Siti</div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:82px;">
+      <div class="track-driver-card">
+        <div class="track-driver-top">
+          <div class="track-driver-av">🏍️</div>
+          <div style="flex:1;"><div class="track-driver-name">BUDI SANTOSO</div><div class="track-driver-rating">⭐ 4.9 &nbsp;<span style="color:var(--ts);font-weight:600;">1234 ABC</span></div><div class="track-driver-vehicle">HONDA BEAT, HIJAU</div></div>
+          <div class="track-driver-actions"><button class="track-action-btn" onclick="goTo('s-chat')">📞</button><button class="track-action-btn" onclick="goTo('s-chat')">✉️</button></div>
+        </div>
+        <div class="track-steps-row">
+          <div class="track-step-item"><div class="track-step-dot done"></div><div class="track-step-lbl active">Driver<br>di jalan</div></div>
+          <div class="track-step-line done"></div>
+          <div class="track-step-item"><div class="track-step-dot active"></div><div class="track-step-lbl">Tiba di<br>lokasi</div></div>
+          <div class="track-step-line"></div>
+          <div class="track-step-item"><div class="track-step-dot"></div><div class="track-step-lbl">Sampai<br>tujuan</div></div>
+        </div>
+        <div class="track-dest"><span style="font-size:18px;">📍</span><div><div class="track-dest-label">Lokasi Pengantaran</div><div class="track-dest-addr">JL. MELATI NO. 10</div></div></div>
+      </div>
+    </div>
+    <button class="track-chat-btn" onclick="goTo('s-chat')">💬</button>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item active" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-tr">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ AKUN ═══════════════ -->
+  <div id="s-akun" class="screen">
+    <div class="akun-header">
+      <div class="akun-av"><span>👤</span></div>
+      <div class="akun-name" id="akun-name-el">Pengguna</div>
+      <div class="akun-email" id="akun-email-el">user@blanja.id</div>
+      <div class="akun-role-row">
+        <div class="akun-role-badge" id="akun-role-badge">👤 Pembeli</div>
+        <button class="akun-switch-btn" id="akun-switch-btn" onclick="switchRole()">Ganti ke Mode Penjual 🏪</button>
+      </div>
+    </div>
+    <div class="scroll-area" style="padding:12px 0 20px;">
+      <div class="akun-menu" id="akun-menu-pembeli">
+        <div class="akun-menu-item" onclick="goTo('s-edit-profil')"><span class="akun-menu-icon">👤</span><span class="akun-menu-label">Edit Profil</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-pesanan')"><span class="akun-menu-icon">📋</span><span class="akun-menu-label">Pesanan Saya</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-alamat')"><span class="akun-menu-icon">📍</span><span class="akun-menu-label">Alamat Tersimpan</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-pembayaran')"><span class="akun-menu-icon">💳</span><span class="akun-menu-label">Metode Pembayaran</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-notifikasi')"><span class="akun-menu-icon">🔔</span><span class="akun-menu-label">Notifikasi</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-keamanan')"><span class="akun-menu-icon">🔒</span><span class="akun-menu-label">Keamanan Akun</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-bantuan')"><span class="akun-menu-icon">❓</span><span class="akun-menu-label">Bantuan & FAQ</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-rating-app')"><span class="akun-menu-icon">⭐</span><span class="akun-menu-label">Beri Rating Aplikasi</span><span class="akun-menu-arr">›</span></div>
+      </div>
+      <div class="akun-menu" id="akun-menu-penjual" style="display:none;">
+        <div class="akun-menu-item" onclick="goTo('s-dasbor-penjual')"><span class="akun-menu-icon">📊</span><span class="akun-menu-label">Dasbor Penjual</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-kelola-produk')"><span class="akun-menu-icon">📦</span><span class="akun-menu-label">Kelola Produk</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-pesanan-masuk')"><span class="akun-menu-icon">🛵</span><span class="akun-menu-label">Pesanan Masuk</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-edit-profil')"><span class="akun-menu-icon">🏪</span><span class="akun-menu-label">Profil Toko</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-pembayaran')"><span class="akun-menu-icon">💳</span><span class="akun-menu-label">Keuangan & Pencairan</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-notifikasi')"><span class="akun-menu-icon">🔔</span><span class="akun-menu-label">Notifikasi</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-keamanan')"><span class="akun-menu-icon">🔒</span><span class="akun-menu-label">Keamanan Akun</span><span class="akun-menu-arr">›</span></div>
+        <div class="akun-menu-item" onclick="goTo('s-bantuan')"><span class="akun-menu-icon">❓</span><span class="akun-menu-label">Bantuan & FAQ</span><span class="akun-menu-arr">›</span></div>
+      </div>
+      <button class="akun-logout" onclick="goTo('s-welcome')">Keluar Akun</button>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-a">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kategori')"><span class="bn-icon">⊞</span><span class="bn-label">Kategori</span></button>
+      <button class="bn-item active"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MITRA ═══════════════ -->
+  <div id="s-mitra" class="screen">
+    <div class="mitra-header">
+      <div class="mitra-header-top">
+        <button class="kat-back" onclick="goTo('s-kategori')">←</button>
+        <div style="flex:1;"><div class="mitra-header-title">Mitra B'LANJA 🌿</div><div class="mitra-header-sub">Temukan pedagang pasar terpercaya</div></div>
+        <button class="kat-icon-btn" onclick="goTo('s-keranjang')">🛒</button>
+      </div>
+      <div class="kat-search" style="padding-bottom:6px;"><div class="kat-search-inner">
+        <input class="kat-search-input" id="mitra-search-input" type="text" placeholder="Cari nama toko atau kategori...">
+      </div></div>
+    </div>
+    <div class="scroll-area" style="padding:10px 14px 90px;">
+      <div class="mitra-grid" id="mitra-grid"></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan')"><span class="bn-icon">📋</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-keranjang')">🛒<span class="bn-badge" id="cart-badge-mitra">0</span></button>
+      <button class="bn-item active"><span class="bn-icon">🏪</span><span class="bn-label">Mitra</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MITRA DETAIL ═══════════════ -->
+  <div id="s-mitra-detail" class="screen">
+    <div class="mitra-det-header">
+      <button class="back-btn" style="background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.3);color:#fff;" onclick="goTo('s-mitra')">←</button>
+      <div style="flex:1;text-align:center;font-size:15px;font-weight:800;color:#fff;">Detail Mitra</div>
+      <button class="kat-icon-btn" style="color:#fff;background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);" onclick="goTo('s-keranjang')">🛒</button>
+    </div>
+    <div class="scroll-area" style="padding-bottom:30px;" id="mitra-detail-content"></div>
+  </div>
+
+  <!-- ═══════════════ EDIT PROFIL ═══════════════ -->
+  <div id="s-edit-profil" class="screen">
+    <div class="sub-header">
+      <button class="sub-back" onclick="goTo('s-akun')">←</button>
+      <div class="sub-title">Edit Profil</div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:30px;">
+      <div class="ep-avatar-wrap">
+        <div class="ep-avatar" id="ep-av-circle">
+          <span id="ep-av-em">👤</span>
+          <img id="ep-av-img" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;">
+        </div>
+        <label class="ep-avatar-btn">
+          📷 Ganti Foto
+          <input type="file" accept="image/*" style="display:none;" onchange="handleEpAvatar(this)">
+        </label>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Informasi Pribadi</div>
+        <div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" id="ep-nama" type="text" placeholder="Nama kamu"><div class="form-error" id="ep-nama-err"></div></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="ep-email" type="email" placeholder="email@example.com"></div>
+        <div class="form-group"><label class="form-label">Nomor HP</label><input class="form-input" id="ep-hp" type="tel" placeholder="+62 812 3456 7890"></div>
+        <div class="form-group"><label class="form-label">Jenis Kelamin</label>
+          <div class="type-row">
+            <button class="type-btn active" onclick="pickType(this)">👨 Laki-laki</button>
+            <button class="type-btn" onclick="pickType(this)">👩 Perempuan</button>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Tanggal Lahir</label><input class="form-input" id="ep-dob" type="date"></div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Bio Singkat</div>
+        <textarea class="form-textarea" id="ep-bio" placeholder="Tulis sedikit tentang dirimu..."></textarea>
+      </div>
+      <button class="sub-save-btn" onclick="saveEditProfil()">Simpan Perubahan</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ALAMAT TERSIMPAN ═══════════════ -->
+  <div id="s-alamat" class="screen">
+    <div class="sub-header">
+      <button class="sub-back" onclick="goTo('s-akun')">←</button>
+      <div class="sub-title">Alamat Tersimpan</div>
+      <button class="sub-header-action" onclick="goTo('s-tambah-alamat')">+ Tambah</button>
+    </div>
+    <div class="scroll-area" style="padding:14px 14px 30px;">
+      <div id="alamat-list">
+        <div class="alamat-card alamat-utama">
+          <div class="alamat-badge">🏠 Utama</div>
+          <div class="alamat-nama">Rumah</div>
+          <div class="alamat-detail">Jl. Melati No. 10, Alam Sutera, Tangerang Selatan, Banten 15143</div>
+          <div class="alamat-penerima">👤 Pengguna · 📞 +62 812 3456 7890</div>
+          <div class="alamat-actions">
+            <button class="alamat-btn-edit" onclick="goTo('s-tambah-alamat')">✏️ Edit</button>
+            <button class="alamat-btn-del">🗑️ Hapus</button>
+          </div>
+        </div>
+        <div class="alamat-card">
+          <div class="alamat-nama">Kantor</div>
+          <div class="alamat-detail">Jl. Sudirman Kav. 52-53, Senayan, Jakarta Selatan, DKI Jakarta 12190</div>
+          <div class="alamat-penerima">👤 Pengguna · 📞 +62 812 3456 7890</div>
+          <div class="alamat-actions">
+            <button class="alamat-btn-edit" onclick="goTo('s-tambah-alamat')">✏️ Edit</button>
+            <button class="alamat-btn-del">🗑️ Hapus</button>
+            <button class="alamat-btn-utama">Jadikan Utama</button>
+          </div>
+        </div>
+      </div>
+      <button class="sub-outline-btn" onclick="goTo('s-tambah-alamat')">+ Tambah Alamat Baru</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ TAMBAH ALAMAT ═══════════════ -->
+  <div id="s-tambah-alamat" class="screen">
+    <div class="sub-header">
+      <button class="sub-back" onclick="goTo('s-alamat')">←</button>
+      <div class="sub-title">Tambah Alamat</div>
+      <div style="width:60px;"></div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:30px;">
+      <div class="sub-card">
+        <div class="sub-card-title">Informasi Penerima</div>
+        <div class="form-group"><label class="form-label">Nama Penerima</label><input class="form-input" type="text" placeholder="Nama lengkap penerima"></div>
+        <div class="form-group"><label class="form-label">Nomor HP Penerima</label><input class="form-input" type="tel" placeholder="+62 812 xxxx xxxx"></div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Detail Alamat</div>
+        <div class="form-group"><label class="form-label">Label Alamat</label>
+          <div class="type-row">
+            <button class="type-btn active" onclick="pickType(this)">🏠 Rumah</button>
+            <button class="type-btn" onclick="pickType(this)">🏢 Kantor</button>
+            <button class="type-btn" onclick="pickType(this)">📍 Lainnya</button>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Provinsi</label><input class="form-input" type="text" placeholder="Cth: Banten"></div>
+        <div class="form-group"><label class="form-label">Kota / Kabupaten</label><input class="form-input" type="text" placeholder="Cth: Tangerang Selatan"></div>
+        <div class="form-group"><label class="form-label">Kecamatan</label><input class="form-input" type="text" placeholder="Cth: Alam Sutera"></div>
+        <div class="form-group"><label class="form-label">Kode Pos</label><input class="form-input" type="text" placeholder="Cth: 15143" maxlength="5"></div>
+        <div class="form-group"><label class="form-label">Alamat Lengkap</label><textarea class="form-textarea" placeholder="Nama jalan, nomor rumah, RT/RW, detail..."></textarea></div>
+        <div class="form-group"><label class="form-label">Catatan Kurir (opsional)</label><input class="form-input" type="text" placeholder="Cth: Depan gerbang biru"></div>
+      </div>
+      <div style="padding:0 14px;display:flex;align-items:center;gap:10px;">
+        <input type="checkbox" id="alamat-utama-cb" style="width:18px;height:18px;accent-color:var(--gm);">
+        <label for="alamat-utama-cb" style="font-size:13px;font-weight:700;color:var(--td);cursor:pointer;">Jadikan alamat utama</label>
+      </div>
+      <button class="sub-save-btn" onclick="saveTambahAlamat()">Simpan Alamat</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ METODE PEMBAYARAN ═══════════════ -->
+  <div id="s-pembayaran" class="screen">
+    <div class="sub-header">
+      <button class="sub-back" onclick="goTo('s-akun')">←</button>
+      <div class="sub-title">Metode Pembayaran</div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="scroll-area" style="padding:14px 14px 30px;">
+      <div class="pay-section-title">Dompet Digital</div>
+      <div class="pay-method-card pay-active">
+        <div class="pay-method-left"><div class="pay-method-icon" style="background:#00897b;">💚</div><div><div class="pay-method-name">B'LANJA Pay</div><div class="pay-method-sub">Saldo: <b style="color:var(--gd);">Rp 150.000</b></div></div></div>
+        <div class="pay-method-badge">Aktif</div>
+      </div>
+      <div class="pay-method-card">
+        <div class="pay-method-left"><div class="pay-method-icon" style="background:#1565c0;">💙</div><div><div class="pay-method-name">OVO</div><div class="pay-method-sub">Belum terhubung</div></div></div>
+        <button class="pay-connect-btn">Hubungkan</button>
+      </div>
+      <div class="pay-method-card">
+        <div class="pay-method-left"><div class="pay-method-icon" style="background:#f57c00;">🧡</div><div><div class="pay-method-name">GoPay</div><div class="pay-method-sub">Belum terhubung</div></div></div>
+        <button class="pay-connect-btn">Hubungkan</button>
+      </div>
+      <div class="pay-method-card">
+        <div class="pay-method-left"><div class="pay-method-icon" style="background:#7b1fa2;">💜</div><div><div class="pay-method-name">Dana</div><div class="pay-method-sub">Belum terhubung</div></div></div>
+        <button class="pay-connect-btn">Hubungkan</button>
+      </div>
+
+      <div class="pay-section-title" style="margin-top:8px;">Transfer Bank / QRIS</div>
+      <div class="pay-method-card">
+        <div class="pay-method-left"><div class="pay-method-icon" style="background:#1a237e;">🏦</div><div><div class="pay-method-name">QRIS</div><div class="pay-method-sub">Scan QR dari semua bank</div></div></div>
+        <div class="pay-method-badge">Tersedia</div>
+      </div>
+      <div class="pay-method-card">
+        <div class="pay-method-left"><div class="pay-method-icon" style="background:#e65100;">🏧</div><div><div class="pay-method-name">BCA Virtual Account</div><div class="pay-method-sub">Belum terhubung</div></div></div>
+        <button class="pay-connect-btn">Tambah</button>
+      </div>
+      <div class="pay-method-card">
+        <div class="pay-method-left"><div class="pay-method-icon" style="background:#1b5e20;">🟩</div><div><div class="pay-method-name">Mandiri Virtual Account</div><div class="pay-method-sub">Belum terhubung</div></div></div>
+        <button class="pay-connect-btn">Tambah</button>
+      </div>
+      <div class="pay-topup-btn" onclick="showToast('Fitur Top Up segera hadir!')">➕ Top Up B'LANJA Pay</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ NOTIFIKASI ═══════════════ -->
+  <div id="s-notifikasi" class="screen">
+    <div class="sub-header">
+      <button class="sub-back" onclick="goTo('s-akun')">←</button>
+      <div class="sub-title">Notifikasi</div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="scroll-area" style="padding:14px 14px 30px;">
+      <div class="notif-tabs">
+        <button class="notif-tab active" onclick="switchNotifTab(this,'semua')">Semua</button>
+        <button class="notif-tab" onclick="switchNotifTab(this,'pesanan')">Pesanan</button>
+        <button class="notif-tab" onclick="switchNotifTab(this,'promo')">Promo</button>
+        <button class="notif-tab" onclick="switchNotifTab(this,'sistem')">Sistem</button>
+      </div>
+      <div id="notif-list">
+        <div class="notif-item notif-unread" data-cat="pesanan">
+          <div class="notif-icon-wrap" style="background:#e8f5e8;">📦</div>
+          <div class="notif-body"><div class="notif-title">Pesanan Dikonfirmasi</div><div class="notif-desc">Pesanan #BLJ9283741 telah dikonfirmasi oleh Bu Siti Sayur Segar dan sedang diproses.</div><div class="notif-time">5 menit lalu</div></div>
+          <div class="notif-dot"></div>
+        </div>
+        <div class="notif-item notif-unread" data-cat="promo">
+          <div class="notif-icon-wrap" style="background:#fff8e1;">🔥</div>
+          <div class="notif-body"><div class="notif-title">Promo Hari Ini!</div><div class="notif-desc">Cashback Rp 25.000 untuk belanja min. Rp 100.000. Berlaku sampai pukul 23:59.</div><div class="notif-time">1 jam lalu</div></div>
+          <div class="notif-dot"></div>
+        </div>
+        <div class="notif-item" data-cat="pesanan">
+          <div class="notif-icon-wrap" style="background:#e8f5e8;">🛵</div>
+          <div class="notif-body"><div class="notif-title">Pesanan Dalam Perjalanan</div><div class="notif-desc">Driver Budi Santoso sedang menuju lokasimu. Estimasi tiba 15 menit.</div><div class="notif-time">2 jam lalu</div></div>
+        </div>
+        <div class="notif-item" data-cat="promo">
+          <div class="notif-icon-wrap" style="background:#fce4ec;">🎁</div>
+          <div class="notif-body"><div class="notif-title">Voucher Baru Untukmu</div><div class="notif-desc">Selamat! Kamu mendapat voucher GRATIS ONGKIR senilai Rp 10.000. Cek sekarang.</div><div class="notif-time">Kemarin</div></div>
+        </div>
+        <div class="notif-item" data-cat="pesanan">
+          <div class="notif-icon-wrap" style="background:#e8f5e8;">✅</div>
+          <div class="notif-body"><div class="notif-title">Pesanan Selesai</div><div class="notif-desc">Pesanan #BLJ8124930 telah sampai. Jangan lupa beri rating mitra kamu ya!</div><div class="notif-time">2 hari lalu</div></div>
+        </div>
+        <div class="notif-item" data-cat="sistem">
+          <div class="notif-icon-wrap" style="background:#e3f2fd;">🔒</div>
+          <div class="notif-body"><div class="notif-title">Login Berhasil</div><div class="notif-desc">Login baru terdeteksi dari perangkat Android. Jakarta, Indonesia.</div><div class="notif-time">3 hari lalu</div></div>
+        </div>
+        <div class="notif-item" data-cat="sistem">
+          <div class="notif-icon-wrap" style="background:#e8f5e8;">🌿</div>
+          <div class="notif-body"><div class="notif-title">Selamat Bergabung!</div><div class="notif-desc">Halo! Akun B'LANJA kamu sudah aktif. Mulai belanja produk segar favoritmu.</div><div class="notif-time">Seminggu lalu</div></div>
+        </div>
+      </div>
+      <div class="notif-settings-title">Pengaturan Notifikasi</div>
+      <div class="sub-card" style="margin-top:0;">
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Notifikasi Pesanan</div><div class="toggle-sub">Update status pesananmu</div></div><label class="toggle-switch"><input type="checkbox" checked onchange=""><span class="toggle-slider"></span></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Notifikasi Promo</div><div class="toggle-sub">Penawaran & diskon spesial</div></div><label class="toggle-switch"><input type="checkbox" checked onchange=""><span class="toggle-slider"></span></label></div>
+        <div class="toggle-row"><div class="toggle-info"><div class="toggle-label">Notifikasi Sistem</div><div class="toggle-sub">Keamanan & info akun</div></div><label class="toggle-switch"><input type="checkbox" checked onchange=""><span class="toggle-slider"></span></label></div>
+        <div class="toggle-row" style="border:none;"><div class="toggle-info"><div class="toggle-label">Email Newsletter</div><div class="toggle-sub">Tips belanja & resep masakan</div></div><label class="toggle-switch"><input type="checkbox" onchange=""><span class="toggle-slider"></span></label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ KEAMANAN AKUN ═══════════════ -->
+  <div id="s-keamanan" class="screen">
+    <div class="sub-header">
+      <button class="sub-back" onclick="goTo('s-akun')">←</button>
+      <div class="sub-title">Keamanan Akun</div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="scroll-area" style="padding:14px 14px 30px;">
+      <div class="keamanan-status">
+        <div class="keamanan-status-icon">🛡️</div>
+        <div class="keamanan-status-text">Akun Aman</div>
+        <div class="keamanan-status-sub">Tingkat keamanan: <b style="color:var(--gd);">Baik</b></div>
+        <div class="keamanan-bar"><div class="keamanan-bar-fill" style="width:66%;"></div></div>
+        <div class="keamanan-bar-label">2 dari 3 fitur keamanan aktif</div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Ubah Password</div>
+        <div class="form-group"><label class="form-label">Password Lama</label><div class="pw-wrap"><input class="form-input" id="pw-lama" type="password" placeholder="••••••••"><button class="pw-eye" onclick="togglePw('pw-lama',this)">👁</button></div></div>
+        <div class="form-group"><label class="form-label">Password Baru</label><div class="pw-wrap"><input class="form-input" id="pw-baru" type="password" placeholder="Min. 8 karakter"><button class="pw-eye" onclick="togglePw('pw-baru',this)">👁</button></div></div>
+        <div class="form-group"><label class="form-label">Konfirmasi Password Baru</label><div class="pw-wrap"><input class="form-input" id="pw-konfirm" type="password" placeholder="Ulangi password baru"><button class="pw-eye" onclick="togglePw('pw-konfirm',this)">👁</button></div></div>
+        <button class="sub-save-btn" style="margin:0;" onclick="savePassword()">Simpan Password</button>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Verifikasi Dua Langkah (2FA)</div>
+        <div class="toggle-row" style="border:none;">
+          <div class="toggle-info">
+            <div class="toggle-label">SMS OTP</div>
+            <div class="toggle-sub">Kode dikirim ke +62 812 ···· 7890</div>
+          </div>
+          <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Sesi Aktif</div>
+        <div class="sesi-item">
+          <div class="sesi-icon">📱</div>
+          <div class="sesi-info"><div class="sesi-device">Android · Perangkat ini</div><div class="sesi-loc">Jakarta, Indonesia · Aktif sekarang</div></div>
+          <div class="sesi-badge">Ini</div>
+        </div>
+        <div class="sesi-item">
+          <div class="sesi-icon">💻</div>
+          <div class="sesi-info"><div class="sesi-device">Chrome · Windows 11</div><div class="sesi-loc">Jakarta, Indonesia · 2 hari lalu</div></div>
+          <button class="sesi-keluar" onclick="showToast('Sesi berhasil dihapus')">Keluar</button>
+        </div>
+      </div>
+      <button class="sub-danger-btn" onclick="showToast('Semua sesi lain berhasil dihapus')">⚠️ Keluar dari Semua Sesi</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ BANTUAN & FAQ ═══════════════ -->
+  <div id="s-bantuan" class="screen">
+    <div class="sub-header">
+      <button class="sub-back" onclick="goTo('s-akun')">←</button>
+      <div class="sub-title">Bantuan & FAQ</div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:30px;">
+      <div class="bantuan-search"><div class="kat-search-inner"><input class="kat-search-input" style="background:#fff;" type="text" placeholder="Cari pertanyaan..."></div></div>
+      <div style="padding:14px 14px 8px;font-size:13px;font-weight:800;color:var(--td);">Topik Populer</div>
+      <div class="bantuan-topics">
+        <div class="bantuan-topic" onclick="toggleFaq(this)">📦</div>
+        <div class="bantuan-topic" onclick="toggleFaq(this)">💳</div>
+        <div class="bantuan-topic" onclick="toggleFaq(this)">🛵</div>
+        <div class="bantuan-topic" onclick="toggleFaq(this)">🔄</div>
+      </div>
+      <div style="padding:0 14px 8px;display:flex;gap:10px;margin-top:-30px;">
+        <div class="bantuan-topic-card" onclick="showToast('Membuka topik Pesanan')"><div style="font-size:24px;">📦</div><div>Pesanan</div></div>
+        <div class="bantuan-topic-card" onclick="showToast('Membuka topik Pembayaran')"><div style="font-size:24px;">💳</div><div>Pembayaran</div></div>
+        <div class="bantuan-topic-card" onclick="showToast('Membuka topik Pengiriman')"><div style="font-size:24px;">🛵</div><div>Pengiriman</div></div>
+        <div class="bantuan-topic-card" onclick="showToast('Membuka topik Retur')"><div style="font-size:24px;">🔄</div><div>Retur</div></div>
+      </div>
+      <div style="padding:14px 14px 8px;font-size:13px;font-weight:800;color:var(--td);">Pertanyaan Umum</div>
+      <div style="padding:0 14px;display:flex;flex-direction:column;gap:8px;">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Bagaimana cara melakukan pemesanan?</span><span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Pilih produk dari kategori atau mitra yang kamu inginkan, tambahkan ke keranjang, lalu klik "Bayar Sekarang" dan ikuti langkah pembayaran.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Berapa lama estimasi pengiriman?</span><span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Pengiriman dilakukan dalam 30–90 menit setelah pesanan dikonfirmasi mitra, tergantung jarak dan kepadatan lalu lintas.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Apakah bisa retur atau refund?</span><span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Ya, kamu bisa mengajukan refund dalam 1 jam setelah pesanan diterima jika produk tidak sesuai. Hubungi CS kami untuk proses lebih lanjut.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Metode pembayaran apa saja yang tersedia?</span><span class="faq-arrow">▾</span></div>
+          <div class="faq-a">B'LANJA mendukung B'LANJA Pay, OVO, GoPay, Dana, QRIS, serta berbagai virtual account bank seperti BCA dan Mandiri.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Bagaimana cara menjadi mitra pedagang?</span><span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Kamu bisa mendaftar sebagai mitra dengan memilih "🏪 Penjual" saat registrasi, lalu melengkapi data toko dan verifikasi identitas.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Bagaimana jika pesanan tidak datang?</span><span class="faq-arrow">▾</span></div>
+          <div class="faq-a">Jika pesanan melebihi estimasi waktu, kamu bisa menghubungi driver melalui fitur chat, atau hubungi CS B'LANJA untuk bantuan.</div>
+        </div>
+      </div>
+      <div style="padding:20px 14px 8px;font-size:13px;font-weight:800;color:var(--td);">Masih butuh bantuan?</div>
+      <div style="padding:0 14px;display:flex;flex-direction:column;gap:10px;">
+        <button class="bantuan-cs-btn" onclick="goTo('s-cs')">💬 Chat dengan CS B'LANJA</button>
+        <button class="bantuan-cs-btn bantuan-cs-outline" onclick="showToast('Membuka email CS@blanja.id')">📧 Email: cs@blanja.id</button>
+        <button class="bantuan-cs-btn bantuan-cs-outline" onclick="showToast('Menelepon +62 21 1234 5678')">📞 Telepon: +62 21 1234 5678</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ RATING APLIKASI ═══════════════ -->
+  <div id="s-rating-app" class="screen">
+    <div class="sub-header">
+      <button class="sub-back" onclick="goTo('s-akun')">←</button>
+      <div class="sub-title">Beri Rating Aplikasi</div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:30px;">
+      <div class="rating-hero">
+        <div class="rating-hero-icon">🌿</div>
+        <div class="rating-hero-brand">B'LANJA</div>
+        <div class="rating-hero-sub">Bantu kami jadi lebih baik untukmu!</div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title" style="text-align:center;">Seberapa puas kamu dengan B'LANJA?</div>
+        <div class="rating-stars-wrap" id="rating-stars">
+          <span class="rating-star" onclick="setRating(1)" data-v="1">⭐</span>
+          <span class="rating-star" onclick="setRating(2)" data-v="2">⭐</span>
+          <span class="rating-star" onclick="setRating(3)" data-v="3">⭐</span>
+          <span class="rating-star" onclick="setRating(4)" data-v="4">⭐</span>
+          <span class="rating-star" onclick="setRating(5)" data-v="5">⭐</span>
+        </div>
+        <div class="rating-label" id="rating-label">Tap bintang untuk memberi nilai</div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Apa yang paling kamu suka?</div>
+        <div class="rating-chips" id="rating-chips">
+          <div class="rating-chip" onclick="toggleChip(this)">🛒 Kemudahan Belanja</div>
+          <div class="rating-chip" onclick="toggleChip(this)">🚀 Pengiriman Cepat</div>
+          <div class="rating-chip" onclick="toggleChip(this)">🥬 Produk Segar</div>
+          <div class="rating-chip" onclick="toggleChip(this)">💰 Harga Terjangkau</div>
+          <div class="rating-chip" onclick="toggleChip(this)">🏪 Pilihan Mitra Banyak</div>
+          <div class="rating-chip" onclick="toggleChip(this)">💳 Pembayaran Mudah</div>
+        </div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Ceritakan pengalamanmu</div>
+        <textarea class="form-textarea" id="rating-ulasan" placeholder="Tuliskan saran, kritik, atau pengalamanmu menggunakan B'LANJA..." style="min-height:100px;"></textarea>
+      </div>
+      <button class="sub-save-btn" onclick="submitRating()">Kirim Rating ⭐</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ DASBOR PENJUAL ═══════════════ -->
+  <div id="s-dasbor-penjual" class="screen">
+    <div class="penjual-header">
+      <div class="penjual-header-top">
+        <button class="sub-back" style="border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:#fff;" onclick="goTo('s-akun')">←</button>
+        <div style="flex:1;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.7);font-weight:600;">Mode Penjual</div>
+          <div style="font-size:17px;font-weight:900;color:#fff;" id="penjual-toko-nama">Toko Saya</div>
+        </div>
+        <button class="penjual-notif-btn" onclick="goTo('s-notifikasi')">🔔</button>
+      </div>
+      <div class="penjual-saldo-card">
+        <div class="penjual-saldo-label">Total Pendapatan Bulan Ini</div>
+        <div class="penjual-saldo-val">Rp 4.820.000</div>
+        <div class="penjual-saldo-row">
+          <div class="penjual-saldo-item"><div class="psf-val">+12%</div><div class="psf-lbl">vs bulan lalu</div></div>
+          <div class="penjual-saldo-divider"></div>
+          <div class="penjual-saldo-item"><div class="psf-val">34</div><div class="psf-lbl">pesanan selesai</div></div>
+          <div class="penjual-saldo-divider"></div>
+          <div class="penjual-saldo-item"><div class="psf-val">⭐ 4.9</div><div class="psf-lbl">rating toko</div></div>
+        </div>
+        <button class="penjual-cairkan-btn" onclick="showToast('Fitur pencairan segera hadir!')">Cairkan Dana →</button>
+      </div>
+    </div>
+    <div class="scroll-area" style="padding:14px 14px 90px;">
+      <div class="penjual-quick-row">
+        <div class="penjual-quick-btn" onclick="goTo('s-kelola-produk')"><div class="pqb-icon">📦</div><div class="pqb-label">Produk</div></div>
+        <div class="penjual-quick-btn" onclick="goTo('s-pesanan-masuk')"><div class="pqb-icon">🛵</div><div class="pqb-label">Pesanan</div></div>
+        <div class="penjual-quick-btn" onclick="goTo('s-tambah-produk')"><div class="pqb-icon">➕</div><div class="pqb-label">Tambah</div></div>
+        <div class="penjual-quick-btn" onclick="showToast('Fitur promosi segera hadir!')"><div class="pqb-icon">📣</div><div class="pqb-label">Promosi</div></div>
+      </div>
+      <div class="penjual-section-title">Pesanan Terbaru</div>
+      <div id="penjual-pesanan-list">
+        <div class="penjual-order-card">
+          <div class="penjual-order-top"><div class="penjual-order-no">#BLJ9283741</div><div class="penjual-order-status new">🔔 Baru</div></div>
+          <div class="penjual-order-items">Wortel (1kg) × 2, Bayam (ikat) × 1</div>
+          <div class="penjual-order-bottom"><div class="penjual-order-total">Rp 45.000</div><div class="penjual-order-actions"><button class="pob-btn pob-terima" onclick="showToast('Pesanan diterima!')">✓ Terima</button><button class="pob-btn pob-tolak" onclick="showToast('Pesanan ditolak')">✕ Tolak</button></div></div>
+        </div>
+        <div class="penjual-order-card">
+          <div class="penjual-order-top"><div class="penjual-order-no">#BLJ9271203</div><div class="penjual-order-status proses">🔄 Diproses</div></div>
+          <div class="penjual-order-items">Pakcoy (ikat) × 3, Timun (batang) × 2</div>
+          <div class="penjual-order-bottom"><div class="penjual-order-total">Rp 38.000</div><div class="penjual-order-actions"><button class="pob-btn pob-terima" onclick="showToast('Siap diantar!')">🛵 Antar</button></div></div>
+        </div>
+        <div class="penjual-order-card">
+          <div class="penjual-order-top"><div class="penjual-order-no">#BLJ9260981</div><div class="penjual-order-status selesai">✅ Selesai</div></div>
+          <div class="penjual-order-items">Brokoli (kg) × 1, Kubis Ungu (kg) × 1</div>
+          <div class="penjual-order-bottom"><div class="penjual-order-total">Rp 52.000</div><div class="penjual-order-actions"><button class="pob-btn pob-detail" onclick="showToast('Detail pesanan')">Detail</button></div></div>
+        </div>
+      </div>
+      <div class="penjual-section-title" style="margin-top:16px;">Statistik Penjualan</div>
+      <div class="penjual-stats-grid">
+        <div class="penjual-stat-card"><div class="psc-icon">📦</div><div class="psc-val" id="penjual-stat-produk">0</div><div class="psc-lbl">Total Produk</div></div>
+        <div class="penjual-stat-card"><div class="psc-icon">⭐</div><div class="psc-val">4.9</div><div class="psc-lbl">Rating</div></div>
+        <div class="penjual-stat-card"><div class="psc-icon">🛵</div><div class="psc-val">34</div><div class="psc-lbl">Terkirim</div></div>
+        <div class="penjual-stat-card"><div class="psc-icon">🔄</div><div class="psc-val">2</div><div class="psc-lbl">Proses</div></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan-masuk')"><span class="bn-icon">🛵</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-tambah-produk')" style="font-size:22px;">➕<span class="bn-badge" style="display:none;">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kelola-produk')"><span class="bn-icon">📦</span><span class="bn-label">Produk</span></button>
+      <button class="bn-item active" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ KELOLA PRODUK ═══════════════ -->
+  <div id="s-kelola-produk" class="screen">
+    <div class="sub-header" style="background:linear-gradient(155deg,var(--gd),var(--gb));">
+      <button class="sub-back" style="border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:#fff;" onclick="goTo('s-dasbor-penjual')">←</button>
+      <div class="sub-title" style="color:#fff;">Kelola Produk</div>
+      <button class="sub-header-action" style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.35);color:#fff;" onclick="goTo('s-tambah-produk')">+ Tambah</button>
+    </div>
+    <div class="scroll-area" style="padding:10px 14px 90px;">
+      <div class="kat-search" style="padding:0 0 12px;"><div class="kat-search-inner" style="background:#fff;"><input class="kat-search-input" type="text" placeholder="Cari produk kamu..." id="kelola-search" oninput="filterKelolaSearch()"></div></div>
+      <div id="kelola-produk-list"></div>
+      <div class="kelola-empty" id="kelola-empty" style="display:none;">
+        <div style="font-size:48px;margin-bottom:12px;">📦</div>
+        <div style="font-size:15px;font-weight:800;color:var(--td);margin-bottom:6px;">Belum ada produk</div>
+        <div style="font-size:13px;color:var(--ts);margin-bottom:16px;">Mulai tambahkan produk untuk berjualan</div>
+        <button class="sub-save-btn" style="margin:0;width:180px;" onclick="goTo('s-tambah-produk')">+ Tambah Produk</button>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item" onclick="goTo('s-pesanan-masuk')"><span class="bn-icon">🛵</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-tambah-produk')" style="font-size:22px;">➕<span class="bn-badge" style="display:none;">0</span></button>
+      <button class="bn-item active"><span class="bn-icon">📦</span><span class="bn-label">Produk</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ TAMBAH / EDIT PRODUK ═══════════════ -->
+  <div id="s-tambah-produk" class="screen">
+    <div class="sub-header" style="background:linear-gradient(155deg,var(--gd),var(--gb));">
+      <button class="sub-back" style="border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:#fff;" onclick="goTo('s-kelola-produk')">←</button>
+      <div class="sub-title" style="color:#fff;" id="tambah-produk-title">Tambah Produk</div>
+      <div style="width:60px;"></div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:20px;">
+      <div class="tp-photo-wrap">
+        <label class="tp-photo-btn" id="tp-photo-area">
+          <div class="tp-photo-placeholder" id="tp-photo-placeholder"><div style="font-size:36px;">📷</div><div style="font-size:12px;font-weight:700;color:var(--ts);margin-top:6px;">Foto Produk</div><div style="font-size:10px;color:var(--tl);">Tap untuk pilih foto</div></div>
+          <img id="tp-photo-img" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:var(--rm);">
+          <input type="file" accept="image/*" style="display:none;" id="tp-photo-input" onchange="handleTpPhoto(this)">
+        </label>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Informasi Produk</div>
+        <div class="form-group"><label class="form-label">Nama Produk</label><input class="form-input" id="tp-nama" type="text" placeholder="Cth: Wortel Segar (1kg)"><div class="form-error" id="tp-nama-err"></div></div>
+        <div class="form-group"><label class="form-label">Kategori</label>
+          <select class="form-input" id="tp-kategori" style="appearance:none;cursor:pointer;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7a7a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;">
+            <option value="">-- Pilih Kategori --</option>
+            <option value="sayur">🥦 Sayur & Buah</option>
+            <option value="buah">🍎 Buah</option>
+            <option value="daging">🥩 Daging & Unggas</option>
+            <option value="ikan">🐟 Ikan & Seafood</option>
+            <option value="bumbu">🌶️ Bumbu Dapur</option>
+            <option value="sembako">🛒 Sembako</option>
+            <option value="minuman">🥛 Minuman</option>
+            <option value="jajanan">🍡 Jajanan Pasar</option>
+            <option value="kebersihan">🧹 Kebersihan</option>
+            <option value="kesehatan">💊 Kesehatan</option>
+          </select>
+          <div class="form-error" id="tp-kat-err"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Deskripsi Produk</label><textarea class="form-textarea" id="tp-deskripsi" placeholder="Jelaskan produkmu: kualitas, asal, keunikan..."></textarea></div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Harga & Stok</div>
+        <div class="form-group"><label class="form-label">Harga (Rp)</label><input class="form-input" id="tp-harga" type="number" placeholder="Cth: 15000" min="0"><div class="form-error" id="tp-harga-err"></div></div>
+        <div class="form-group"><label class="form-label">Satuan</label>
+          <div class="type-row">
+            <button class="type-btn active" onclick="pickType(this)">kg</button>
+            <button class="type-btn" onclick="pickType(this)">ikat</button>
+            <button class="type-btn" onclick="pickType(this)">buah</button>
+            <button class="type-btn" onclick="pickType(this)">pack</button>
+            <button class="type-btn" onclick="pickType(this)">liter</button>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Stok Tersedia</label><input class="form-input" id="tp-stok" type="number" placeholder="Cth: 50" min="0"></div>
+        <div class="form-group"><label class="form-label">Berat per Satuan (gram)</label><input class="form-input" id="tp-berat" type="number" placeholder="Cth: 1000" min="0"></div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-card-title">Status Produk</div>
+        <div class="toggle-row" style="border:none;">
+          <div class="toggle-info"><div class="toggle-label">Aktif Dijual</div><div class="toggle-sub">Produk tampil di katalog pembeli</div></div>
+          <label class="toggle-switch"><input type="checkbox" id="tp-aktif" checked><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+      <button class="sub-save-btn" id="tp-save-btn" onclick="saveProdukPenjual()">Simpan Produk</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PESANAN MASUK ═══════════════ -->
+  <div id="s-pesanan-masuk" class="screen">
+    <div class="sub-header" style="background:linear-gradient(155deg,var(--gd),var(--gb));">
+      <button class="sub-back" style="border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);color:#fff;" onclick="goTo('s-dasbor-penjual')">←</button>
+      <div class="sub-title" style="color:#fff;">Pesanan Masuk</div>
+      <div style="width:60px;"></div>
+    </div>
+    <div class="scroll-area" style="padding-bottom:90px;">
+      <div class="notif-tabs" style="padding:12px 14px 12px;">
+        <button class="notif-tab active" onclick="switchPesananTab(this,'semua')">Semua</button>
+        <button class="notif-tab" onclick="switchPesananTab(this,'baru')">🔔 Baru (1)</button>
+        <button class="notif-tab" onclick="switchPesananTab(this,'proses')">🔄 Diproses</button>
+        <button class="notif-tab" onclick="switchPesananTab(this,'selesai')">✅ Selesai</button>
+      </div>
+      <div style="padding:0 14px;display:flex;flex-direction:column;gap:10px;" id="pesanan-masuk-list">
+        <div class="pm-card" data-status="baru">
+          <div class="pm-card-top">
+            <div><div class="pm-card-no">#BLJ9283741</div><div class="pm-card-time">5 menit lalu</div></div>
+            <div class="pm-badge pm-badge-baru">🔔 Baru</div>
+          </div>
+          <div class="pm-items">
+            <div class="pm-item-row"><span class="pm-item-em">🥕</span><span class="pm-item-name">Wortel (1kg)</span><span class="pm-item-qty">× 2</span><span class="pm-item-price">Rp 30.000</span></div>
+            <div class="pm-item-row"><span class="pm-item-em">🥬</span><span class="pm-item-name">Bayam (ikat)</span><span class="pm-item-qty">× 1</span><span class="pm-item-price">Rp 15.000</span></div>
+          </div>
+          <div class="pm-delivery"><span>📍</span> Jl. Melati No.10, Alam Sutera · 🛵 ±30 menit</div>
+          <div class="pm-card-bottom"><div class="pm-total">Total: <b>Rp 45.000</b></div><div class="pm-actions"><button class="pm-btn pm-tolak" onclick="showToast('Pesanan ditolak')">✕ Tolak</button><button class="pm-btn pm-terima" onclick="showToast('✅ Pesanan diterima & diproses!')">✓ Terima</button></div></div>
+        </div>
+        <div class="pm-card" data-status="proses">
+          <div class="pm-card-top">
+            <div><div class="pm-card-no">#BLJ9271203</div><div class="pm-card-time">25 menit lalu</div></div>
+            <div class="pm-badge pm-badge-proses">🔄 Diproses</div>
+          </div>
+          <div class="pm-items">
+            <div class="pm-item-row"><span class="pm-item-em">🥬</span><span class="pm-item-name">Pakcoy (ikat)</span><span class="pm-item-qty">× 3</span><span class="pm-item-price">Rp 27.000</span></div>
+            <div class="pm-item-row"><span class="pm-item-em">🥒</span><span class="pm-item-name">Timun (batang)</span><span class="pm-item-qty">× 2</span><span class="pm-item-price">Rp 11.000</span></div>
+          </div>
+          <div class="pm-delivery"><span>📍</span> Jl. Sudirman, Jakarta · 🛵 ±45 menit</div>
+          <div class="pm-card-bottom"><div class="pm-total">Total: <b>Rp 38.000</b></div><div class="pm-actions"><button class="pm-btn pm-terima" onclick="showToast('🛵 Driver sedang menuju!')">🛵 Siap Antar</button></div></div>
+        </div>
+        <div class="pm-card" data-status="selesai">
+          <div class="pm-card-top">
+            <div><div class="pm-card-no">#BLJ9260981</div><div class="pm-card-time">2 jam lalu</div></div>
+            <div class="pm-badge pm-badge-selesai">✅ Selesai</div>
+          </div>
+          <div class="pm-items">
+            <div class="pm-item-row"><span class="pm-item-em">🥦</span><span class="pm-item-name">Brokoli (kg)</span><span class="pm-item-qty">× 1</span><span class="pm-item-price">Rp 28.000</span></div>
+            <div class="pm-item-row"><span class="pm-item-em">🥬</span><span class="pm-item-name">Kubis Ungu (kg)</span><span class="pm-item-qty">× 1</span><span class="pm-item-price">Rp 24.000</span></div>
+          </div>
+          <div class="pm-delivery"><span>📍</span> Jl. Anggrek No. 5, BSD · ✅ Terkirim</div>
+          <div class="pm-card-bottom"><div class="pm-total">Total: <b>Rp 52.000</b></div><div class="pm-actions"><button class="pm-btn pm-detail" onclick="showToast('Detail pesanan')">Detail</button></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="bn-item" onclick="goTo('s-home')"><span class="bn-icon">🏠</span><span class="bn-label">Beranda</span></button>
+      <button class="bn-item active"><span class="bn-icon">🛵</span><span class="bn-label">Pesanan</span></button>
+      <button class="bn-center" onclick="goTo('s-tambah-produk')" style="font-size:22px;">➕<span class="bn-badge" style="display:none;">0</span></button>
+      <button class="bn-item" onclick="goTo('s-kelola-produk')"><span class="bn-icon">📦</span><span class="bn-label">Produk</span></button>
+      <button class="bn-item" onclick="goTo('s-akun')"><span class="bn-icon">👤</span><span class="bn-label">Akun</span></button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIF -->
+  <div id="toast" class="toast"></div>
+
+</div><!-- /.phone -->
+<script>
+  /* ════ SET is-mobile CLASS SEBELUM APAPUN RENDER ════ */
+  (function() {
+    // HP dengan pixel ratio tinggi: innerWidth bisa 1536px padahal layar kecil
+    // Pakai screen.width / devicePixelRatio untuk dapat CSS pixel yang benar
+    var ua = navigator.userAgent || '';
+    var isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    // innerWidth berubah sesuai DevTools preview & HP browser
+    var isSmallScreen = window.innerWidth <= 500;
+    if (isSmallScreen || isMobileUA) {
+      document.documentElement.classList.add('is-mobile');
+    }
+  })();
+
+  /* ════ PHONE SCALE (desktop/tablet) ════ */
+  function applyPhoneScale() {
+    var phone = document.querySelector('.phone');
+    if (!phone) return;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    if (vw <= 430) { phone.style.transform = ''; return; }
+    var scaleX = Math.min(1, (vw - 40) / 414);
+    var scaleY = Math.min(1, (vh - 40) / 868);
+    phone.style.transform = 'scale(' + Math.min(scaleX, scaleY) + ')';
+  }
+
+  function applyAll() {
+    var ua = navigator.userAgent || '';
+    var isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    var isSmallScreen = window.innerWidth <= 500;
+    if (isSmallScreen || isMobileUA) {
+      document.documentElement.classList.add('is-mobile');
+    } else {
+      document.documentElement.classList.remove('is-mobile');
+    }
+    applyPhoneScale();
+  }
+
+  window.addEventListener('resize', applyAll);
+  document.addEventListener('DOMContentLoaded', applyAll);
+  applyAll();
+</script>
+<script src="blanja.js"></script>
+</body>
+</html>
